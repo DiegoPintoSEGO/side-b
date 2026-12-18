@@ -1,0 +1,29 @@
+import styles from './ArtistCard.module.css';
+import { Badge } from './Badge';
+import { Button } from './Button';
+import { formatPrice } from '../utils/formatPrice';
+
+export const ArtistCard = ({ artist }) => {
+  return (
+    <article className={styles.card}>
+      <Badge>{artist.genre} · {artist.listeners}</Badge>
+      <h3>{artist.name}</h3>
+      <p className={styles.genre}>{artist.genre} • {artist.listeners}</p>
+      <p className={styles.description}>{artist.description}</p>
+
+      <div className={styles.records}>
+        <p className={styles.recordsTitle}>DISCOS VINCULADOS EN TIENDA:</p>
+        {artist.records.map((record) => (
+          <p key={record.id} className={styles.record}>
+            ◉ {record.title} ({formatPrice(record.price)})
+          </p>
+        ))}
+      </div>
+
+      <div className={styles.actions}>
+        <Button variant="secondary">Biografía y Discos</Button>
+        <Button>Ver en Catálogo →</Button>
+      </div>
+    </article>
+  );
+};

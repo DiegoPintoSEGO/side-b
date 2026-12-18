@@ -1,0 +1,72 @@
+/* Card Vinilo */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border-cream);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.metaTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.genre {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.card h3 {
+  font-size: 16px;
+}
+
+.artist {
+  color: var(--brass-gold);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.artist:hover {
+  text-decoration: underline;
+}
+
+.format {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.price {
+  color: var(--cream-paper);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ===== Hover: la card se resalta mientras el disco gira ===== */
+
+.card {
+  transition: border-color 0.3s ease;
+}
+
+.playing {
+  border-color: var(--border-gold-strong);
+}
+
+.playing .genre {
+  color: var(--brass-gold);
+}

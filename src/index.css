@@ -1,0 +1,106 @@
+/* ==========================================================
+   SIDE B — Estilos globales
+   Tokens tomados del "Design System & UI Kit" del Figma.
+   ========================================================== */
+
+:root {
+  /* Paleta */
+  --obsidian: #0c0c0f;      /* fondo principal */
+  --surface: #141419;       /* cards y secciones alternas */
+  --elevated: #1c1c23;      /* badges, botones secundarios, cajas internas */
+  --brass-gold: #e5a93c;    /* acento principal */
+  --warm-copper: #d46a4c;   /* acento accesorios */
+  --cream-paper: #f5f0e6;   /* títulos */
+  --stock-mint: #34d399;    /* stock / precios de eventos */
+  --text-muted: #b5afa4;    /* textos secundarios */
+  --text-dim: #7e7970;      /* detalles (formato del vinilo) */
+
+  /* Bordes con transparencia */
+  --border-gold: rgba(229, 169, 60, 0.35);
+  --border-gold-strong: rgba(229, 169, 60, 0.5);
+  --border-cream: rgba(245, 240, 230, 0.12);
+  --border-copper: rgba(212, 106, 76, 0.3);
+  --border-mint: rgba(52, 211, 153, 0.35);
+
+  /* Tipografía */
+  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout */
+  --content-width: 1320px;
+  --page-x: 60px;           /* margen lateral: 60 desktop / 32 tablet / 20 móvil */
+  --section-y: 48px;
+  --gap: 24px;
+
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: normal;
+  color: var(--text-muted);
+  background: var(--obsidian);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tablet (diseño de 768px) */
+@media (max-width: 1024px) {
+  :root {
+    --page-x: 32px;
+    --gap: 20px;
+  }
+}
+
+/* Móvil (diseño de 390px) */
+@media (max-width: 640px) {
+  :root {
+    --page-x: 20px;
+    --section-y: 32px;
+    --gap: 18px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  color: var(--cream-paper);
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass-gold);
+  outline-offset: 2px;
+}

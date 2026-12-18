@@ -1,0 +1,16 @@
+/* Top Announcement Ticker */
+
+.bar {
+  padding: 10px max(var(--page-x), calc((100% - var(--content-width)) / 2));
+  background: var(--elevated);
+  color: var(--brass-gold);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (min-width: 1025px) {
+  .bar {
+    text-align: left;
+  }
+}

@@ -1,0 +1,10 @@
+/* Footer (no está en el Figma; sigue la misma paleta) */
+
+.footer {
+  padding: 24px var(--page-x);
+  border-top: 1px solid var(--border-cream);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 12px;
+  text-align: center;
+}

@@ -1,0 +1,94 @@
+/* Hero Section — Cultura del Vinilo */
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 56px max(var(--page-x), calc((100% - var(--content-width)) / 2));
+  background: var(--obsidian);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 760px;
+}
+
+/* El badge del hero va sobre Surface, no sobre Elevated */
+.copy > span:first-child {
+  background: var(--surface);
+}
+
+.copy h1 {
+  font-size: 44px;
+}
+
+.copy p {
+  max-width: 720px;
+  font-size: 16px;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Tarjeta "Hero Turntable Featured" */
+.featured {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  flex-shrink: 0;
+  padding: 28px;
+  border: 1px solid rgba(229, 169, 60, 0.4);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.featuredLabel {
+  color: var(--brass-gold);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.featured h3 {
+  font-size: 18px;
+}
+
+/* Tablet: el destacado baja debajo del texto */
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    gap: 32px;
+    padding-block: 32px;
+  }
+
+  .copy h1 {
+    font-size: 30px;
+  }
+}
+
+/* Móvil */
+@media (max-width: 640px) {
+  .hero {
+    padding-block: 18px var(--section-y);
+  }
+
+  .copy h1 {
+    font-size: 24px;
+  }
+
+  .copy p {
+    font-size: 14px;
+  }
+
+  .featured {
+    width: 100%;
+    padding: 20px;
+  }
+}

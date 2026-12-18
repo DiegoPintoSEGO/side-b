@@ -1,0 +1,42 @@
+/* Botones del design system: "Explorar Catálogo →" (primary) y "Escuchar en Tornamesa" (secondary) */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.15s ease, background-color 0.15s ease;
+}
+
+.primary {
+  background: var(--brass-gold);
+  color: var(--obsidian);
+}
+
+.primary:hover {
+  filter: brightness(1.08);
+}
+
+.secondary {
+  background: var(--elevated);
+  border-color: var(--border-gold-strong);
+  color: var(--brass-gold);
+}
+
+.secondary:hover {
+  background: #24242d;
+}
+
+.button:disabled {
+  background: var(--elevated);
+  border-color: var(--border-cream);
+  color: var(--text-dim);
+  cursor: not-allowed;
+  filter: none;
+}

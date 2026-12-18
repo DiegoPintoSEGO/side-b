@@ -1,0 +1,64 @@
+/* Card Evento (Sesiones de Escucha) */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid rgba(245, 240, 230, 0.14);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card h3 {
+  font-size: 18px;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  color: var(--brass-gold);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.description {
+  font-size: 13px;
+}
+
+/* En Figma los botones se salen de la card; aquí bajan de línea para que entren */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.price {
+  flex-basis: 100%;
+  color: var(--stock-mint);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.divider {
+  opacity: 0.6;
+}
+
+/* Evento agotado: la card se apaga */
+.soldOut {
+  opacity: 0.6;
+}
+
+/* Precio cuando ya no hay cupos */
+.outOfStock {
+  color: var(--warm-copper);
+}

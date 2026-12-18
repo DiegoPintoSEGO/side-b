@@ -1,0 +1,38 @@
+/* Secciones 01–04: etiqueta "01 / ..." + título + contenido */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: var(--section-y) max(var(--page-x), calc((100% - var(--content-width)) / 2));
+  scroll-margin-top: 16px;
+}
+
+.dark {
+  background: var(--obsidian);
+}
+
+.surface {
+  background: var(--surface);
+}
+
+.eyebrow {
+  color: var(--brass-gold);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.section h2 {
+  font-size: 30px;
+}
+
+@media (max-width: 640px) {
+  .section {
+    gap: var(--gap);
+  }
+
+  .section h2 {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,143 @@
+/* Header Navigation — desktop: barra completa; tablet/móvil: caja redondeada */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 20px max(var(--page-x), calc((100% - var(--content-width)) / 2));
+  background: var(--surface);
+}
+
+.logo {
+  color: var(--cream-paper);
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav a {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.nav a:hover {
+  color: var(--cream-paper);
+}
+
+.nav a.active {
+  color: var(--brass-gold);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.search {
+  display: contents;
+}
+
+/* Textos que solo se muestran en desktop ("álbum, artista", "Batea /", total) */
+.desktopOnly {
+  white-space: pre;
+}
+
+.menuButton {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brass-gold);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Desktop angosto: se acorta la separación para que todo entre */
+@media (max-width: 1280px) {
+  .header,
+  .actions {
+    gap: 20px;
+  }
+}
+
+/* Tablet (768px) */
+@media (max-width: 1024px) {
+  .header {
+    width: fit-content;
+    max-width: calc(100% - 2 * var(--page-x));
+    margin: 32px var(--page-x) 0;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .nav,
+  .desktopOnly {
+    display: none;
+  }
+}
+
+/* Móvil (390px) */
+@media (max-width: 640px) {
+  .header {
+    gap: 16px;
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .actions {
+    gap: 16px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .search {
+    display: none;
+  }
+
+  .menuButton {
+    display: block;
+  }
+}
+/* ===== Menú de secciones en móvil: baja a su propia fila ===== */
+
+@media (max-width: 640px) {
+  .header {
+    width: auto;
+    max-width: none;
+  }
+
+  .actions {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 12px;
+  }
+
+  /* El <label> del SectionFilter va al final y ocupa todo el ancho */
+  .actions > label {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .actions > label select {
+    width: 100%;
+  }
+}

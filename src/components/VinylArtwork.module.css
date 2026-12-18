@@ -1,0 +1,158 @@
+/* Artwork + Disco Vinilo
+   Medidas del Figma (card desktop): caja 388×352, portada 336×336 (top 8),
+   disco 340×340 (left 42, top 6) y etiqueta central 113×113.
+   Se pasan a porcentajes para que escale con el ancho de la card. */
+
+.artwork {
+  --disc-color: #141418;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.disc {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 1px solid rgba(245, 240, 230, 0.15);
+  border-radius: 50%;
+  background: var(--disc-color);
+}
+
+.label {
+  width: 33.2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brass-gold);
+}
+
+.sleeve {
+  position: absolute;
+  left: 0;
+  aspect-ratio: 1;
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+  background: var(--elevated);
+}
+
+.edition {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  color: var(--brass-gold);
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Card del catálogo: ocupa todo el ancho disponible */
+.large {
+  width: 100%;
+  aspect-ratio: 388 / 352;
+}
+
+.large .disc {
+  top: 1.7%;
+  left: 10.8%;
+  width: 87.6%;
+}
+
+.large .sleeve {
+  top: 2.3%;
+  width: 86.6%;
+}
+
+/* Destacado del hero: tamaño fijo 256×220 */
+.small {
+  width: 256px;
+  height: 220px;
+}
+
+.small .disc {
+  top: 6px;
+  left: 42px;
+  width: 208px;
+}
+
+.small .sleeve {
+  top: 8px;
+  width: 204px;
+}
+
+/* ===== Hover: el disco sale completo de la funda y gira ===== */
+
+.disc,
+.sleeve {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+/* El disco queda detrás de la funda (z-index 0) hasta el hover */
+.disc {
+  z-index: 0;
+}
+
+/* Surcos del vinilo (se ven al salir el disco) */
+.disc::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 3px,
+    rgba(245, 240, 230, 0.06) 3px 4px
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* Agujero central de la etiqueta */
+.label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label::after {
+  content: '';
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--obsidian);
+}
+
+/* La funda se corre a la izquierda y se apaga */
+.playing .sleeve {
+  transform: translateX(-12%) scale(0.9);
+  opacity: 0.35;
+}
+
+/* El disco pasa adelante, se centra y gira */
+.playing .disc {
+  z-index: 1;
+  transform: translateX(-5%);
+  animation: spin 3s linear infinite;
+}
+
+.playing .disc::before {
+  opacity: 1;
+}
+
+@keyframes spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Si el usuario pidió menos animaciones, el disco sale pero no gira */
+@media (prefers-reduced-motion: reduce) {
+  .playing .disc {
+    animation: none;
+  }
+}

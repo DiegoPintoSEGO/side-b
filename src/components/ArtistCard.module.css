@@ -1,0 +1,54 @@
+/* Card Artista */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid rgba(229, 169, 60, 0.28);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.card h3 {
+  font-size: 20px;
+}
+
+.genre {
+  color: var(--brass-gold);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.description {
+  font-size: 12px;
+}
+
+/* Caja "Discografía Conectada" */
+.records {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--elevated);
+}
+
+.recordsTitle {
+  color: var(--brass-gold);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.record {
+  color: var(--cream-paper);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

@@ -1,0 +1,61 @@
+/* Barra de Filtros Interactiva */
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  max-width: 100%;
+  padding: 16px;
+  border: 1px solid var(--border-cream);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .filterBar {
+    gap: 10px;
+    padding: 12px;
+  }
+}
+/* ===== Select de Género (se ve igual que el botón secundario) ===== */
+
+.selectLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 0 16px;
+  border: 1px solid var(--border-gold-strong);
+  border-radius: 8px;
+  background: var(--elevated);
+  color: var(--brass-gold);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.select {
+  appearance: none;
+  padding: 10px 32px 10px 0;
+  border: 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23e5a93c'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
+  color: var(--brass-gold);
+  font: inherit;
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: none;
+}
+
+.selectLabel:focus-within {
+  outline: 2px solid var(--brass-gold);
+  outline-offset: 2px;
+}
+
+/* Opciones de la lista desplegable */
+.select option {
+  background: var(--surface);
+  color: var(--cream-paper);
+}

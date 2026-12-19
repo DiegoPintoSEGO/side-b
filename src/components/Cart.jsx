@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import styles from './Cart.module.css';
 import { Button } from './Button';
 import { formatPrice } from '../utils/formatPrice';
@@ -6,10 +7,11 @@ import { formatPrice } from '../utils/formatPrice';
 // el carrito AVISA al padre con onRemove(id): App es quien cambia el state.
 export const Cart = ({ items, subtotal, onRemove }) => {
   const isEmpty = items.length === 0;
+  const titleId = useId();
 
   return (
-    <aside className={styles.cart}>
-      <h3>CARRITO DE COMPRAS</h3>
+    <aside className={styles.cart} aria-labelledby={titleId}>
+      <h2 id={titleId}>CARRITO DE COMPRAS</h2>
 
       {/* Vista condicional (R5): mensaje si está vacío, la lista si tiene productos */}
       {isEmpty ? (
@@ -23,7 +25,11 @@ export const Cart = ({ items, subtotal, onRemove }) => {
               <span>{item.quantity}x {item.name}</span>
               <span className={styles.dots} aria-hidden="true"></span>
               <span>{formatPrice(item.price * item.quantity)}</span>
-              <Button variant="secondary" onClick={() => onRemove(item.id)}>
+              <Button
+                variant="secondary"
+                onClick={() => onRemove(item.id)}
+                ariaLabel={`Quitar ${item.name} del carrito`}
+              >
                 Quitar
               </Button>
             </li>
@@ -31,7 +37,8 @@ export const Cart = ({ items, subtotal, onRemove }) => {
         </ul>
       )}
 
-      <p className={styles.summary}>
+      {/* aria-live: el total se anuncia cuando cambia */}
+      <p className={styles.summary} aria-live="polite">
         <span>Subtotal: {formatPrice(subtotal)}</span>
         <span className={styles.divider} aria-hidden="true">|</span>
         <span>Envío Blindado LP: GRATIS</span>

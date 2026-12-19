@@ -17,7 +17,7 @@ export const Checkout = ({ steps, total }) => {
 
   return (
     <div id="checkout" className={styles.checkout}>
-      <h3>FINALIZACIÓN DE COMPRA (CHECKOUT)</h3>
+      <h2>FINALIZACIÓN DE COMPRA (CHECKOUT)</h2>
       <ul className={styles.steps}>
         {steps.map((step) => (
           <li key={step.id}>• {step.text}</li>
@@ -28,11 +28,10 @@ export const Checkout = ({ steps, total }) => {
         Confirmar y Pagar Pedido ({formatPrice(total)})
       </Button>
 
-      {isConfirmed && !isEmpty && (
-        <p className={styles.confirmation}>
-          ¡Pedido confirmado! (demostración: no se realiza ningún pago).
-        </p>
-      )}
+      {/* role="status": el mensaje se anuncia al aparecer */}
+      <p className={styles.confirmation} role="status">
+        {isConfirmed && !isEmpty ? '¡Pedido confirmado! (demostración: no se realiza ningún pago).' : ''}
+      </p>
     </div>
   );
 };

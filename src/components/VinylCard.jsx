@@ -12,6 +12,7 @@ export const VinylCard = ({ vinyl, onAddToCart }) => {
   const [isPlaying, setIsPlaying] = useState(false);
 
   const isSoldOut = vinyl.stock === 0;
+  const albumName = `${vinyl.album.title} de ${vinyl.album.artist}`;
 
   const handleMouseEnter = () => {
     setIsPlaying(true);
@@ -56,8 +57,11 @@ export const VinylCard = ({ vinyl, onAddToCart }) => {
 
       <div className={styles.footer}>
         <p className={styles.price}>{formatPrice(vinyl.price)}</p>
-        <Button variant="secondary">Ficha</Button>
-        <Button onClick={handleAddToCart} disabled={isSoldOut}>
+        <Button
+          onClick={handleAddToCart}
+          disabled={isSoldOut}
+          ariaLabel={isSoldOut ? `${albumName}: agotado` : `Agregar ${albumName} al carrito`}
+        >
           {isSoldOut ? 'Agotado' : '+ Carrito'}
         </Button>
       </div>

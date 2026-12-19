@@ -3,7 +3,13 @@ import { Badge } from './Badge';
 import { Button } from './Button';
 import { formatPrice } from '../utils/formatPrice';
 
-export const AccessoryCard = ({ accessory }) => {
+// Card de un accesorio (se repite con props distintas).
+// accessory: los datos · onAddToCart: avisa a App que se agregó al carrito.
+export const AccessoryCard = ({ accessory, onAddToCart }) => {
+  const handleAddToCart = () => {
+    onAddToCart(accessory);
+  };
+
   return (
     <article className={styles.card}>
       <Badge variant="copper">{accessory.category} • Stock ({accessory.stock})</Badge>
@@ -13,7 +19,7 @@ export const AccessoryCard = ({ accessory }) => {
       <div className={styles.footer}>
         <p className={styles.price}>{formatPrice(accessory.price)}</p>
         <Button variant="secondary">Especificaciones</Button>
-        <Button>+ Agregar</Button>
+        <Button onClick={handleAddToCart}>+ Agregar</Button>
       </div>
     </article>
   );

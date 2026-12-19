@@ -3,7 +3,7 @@ import { Badge } from './Badge';
 import { Button } from './Button';
 import { formatPrice } from '../utils/formatPrice';
 
-// Ya no guarda estado propio: los cupos vienen de App.jsx (que los guarda en localStorage).
+// Card de una sesión de escucha. Los cupos vienen de App (que los guarda en localStorage).
 // spots: cupos que quedan · onReserve: avisa a App que se reservó una entrada.
 export const EventCard = ({ event, spots, onReserve }) => {
   const isSoldOut = spots === 0;
@@ -34,8 +34,11 @@ export const EventCard = ({ event, spots, onReserve }) => {
         <p className={priceClass}>
           {formatPrice(event.price)} ({isSoldOut ? 'Agotado' : `${spots} cupos disponibles`})
         </p>
-        <Button variant="secondary">Ver Programa</Button>
-        <Button onClick={handleReserve} disabled={isSoldOut}>
+        <Button
+          onClick={handleReserve}
+          disabled={isSoldOut}
+          ariaLabel={isSoldOut ? `${event.title}: sin cupos` : `Reservar entrada para ${event.title}`}
+        >
           {isSoldOut ? 'Sin cupos' : 'Comprar / Reservar Entrada'}
         </Button>
       </div>

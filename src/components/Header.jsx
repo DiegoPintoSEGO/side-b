@@ -3,6 +3,8 @@ import { Button } from './Button';
 import { SectionFilter } from './SectionFilter';
 import { formatPrice } from '../utils/formatPrice';
 
+// Encabezado: logo, navegación, menú de secciones y el contador del carrito.
+// cartCount y cartTotal llegan de App (el dueño del carrito): aquí solo se muestran.
 export const Header = ({ links, cartCount, cartTotal, sections, selectedSection, onSectionChange }) => {
   return (
     <header className={styles.header}>
@@ -26,11 +28,11 @@ export const Header = ({ links, cartCount, cartTotal, sections, selectedSection,
           selected={selectedSection}
           onChanged={onSectionChange}
         />
-        <Button>
+        {/* Enlace al carrito: lleva a la sección #carrito */}
+        <Button href="#carrito">
           Carrito ({cartCount})
           <span className={styles.desktopOnly}> • {formatPrice(cartTotal)}</span>
         </Button>
-        <button type="button" className={styles.menuButton} aria-label="Abrir menú">☰</button>
       </div>
     </header>
   );

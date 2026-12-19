@@ -23,3 +23,10 @@
   gap: 14px;
   font-size: 13px;
 }
+
+/* Mensaje al confirmar el pedido */
+.confirmation {
+  color: var(--stock-mint);
+  font-size: 13px;
+  font-weight: 700;
+}

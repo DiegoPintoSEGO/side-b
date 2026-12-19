@@ -30,10 +30,10 @@ Una fila por componente de React. Lo que se repite en Figma (◇ componente con 
 | `Card Evento / …` | `EventCard` | `event: object`, `spots: number`, `onReserve: function` | No | Sí (3 eventos) | Diego Pinto |
 | `Card Accesorio / …` | `AccessoryCard` | `accessory: object`, `onAddToCart: function` | No | Sí (3 accesorios) | Diego Pinto |
 | `Card Artista / …` | `ArtistCard` | `artist: object` | No | Sí (3 artistas) | Diego Pinto |
-| `Hero Section — Cultura del Vinilo` | `Hero` | `hero: object`, `featuredVinyl: object` | No | No | Diego Pinto |
+| `Hero Section — Cultura del Vinilo` | `Hero` | `hero: object`, `featuredVinyl: object`, `onAddToCart: function` | No | No | Diego Pinto |
 | `Top Announcement Ticker` | `AnnouncementBar` | `text: string` | No | No | Diego Pinto |
 | (pie de página) | `Footer` | — | No | No | Diego Pinto |
-| `Button / …` | `Button` | `variant: string`, `onClick: function`, `disabled: boolean`, `ariaLabel: string` | Sí (el texto) | Sí | Diego Pinto |
+| `Button / …` | `Button` | `variant: string`, `onClick: function`, `disabled: boolean`, `ariaLabel: string`, `href: string` | Sí (el texto) | Sí | Diego Pinto |
 
 ## 3. Datos y acción principal
 
@@ -64,10 +64,10 @@ Cada integrante revisa **sus** componentes. «Antes» es lo que tenían (cópien
 | # | Criterio | Componente | Antes | Después (commit) |
 |---|---|---|---|---|
 | 1 | Nombres: PascalCase del negocio, no el nombre de la capa (`Frame23`) | Todos | Nombres del negocio desde el inicio (`VinylCard`, `EventCard`…) | Sin cambios |
-| 2 | Props: el nombre del dato o un objeto | `FilterBar` | `filters` con datos de botones «Década» y «Ordenar» que no hacían nada | |
-| 3 | Pureza: los datos llegan por props | `Cart` | `cartItems` fijo en `sideB.js` (el carrito no cambiaba) | Carrito en el state de `App` → llega por `items` (commit del Paso 0) |
-| 4 | Contenedores y listas: `children`; listas con `map` y `key` estable | `Section` | `<section id={id}>` con `id` escrito a mano y sin relación con su `h2` | |
-| 5 | Semántica: `header`, `main`, `section`, `article`, `button` | `FilterBar` | Badge «✓ Solo con stock disponible» que parecía control pero era un `span` | |
-| 6 | ARIA e imágenes: `alt`, nombre accesible, `id` con `useId`, botones repetidos con nombre propio, `aria-pressed` | `VinylCard` | `<Button>+ Carrito</Button>` repetido 6 veces con el mismo nombre | |
-| 7 | Estado y efectos: en su dueño, reemplazado y no mutado; lo que se calcula no se guarda; efectos con dependencias y limpieza | `App` | Totales del carrito calculados de datos fijos | Carrito en `useState` de `App`, reemplazada con `map`/`filter`/spread (commit del Paso 0) |
+| 2 | Props: el nombre del dato o un objeto | `FilterBar` | `filters` con datos de botones «Década» y «Ordenar» que no hacían nada | Props `onlyInStock` y `onOnlyInStockChange`; botones quitados ([`85add9c`](https://github.com/DiegoPintoSEGO/side-b/commit/85add9c)) y datos `filters` borrados de `sideB.js` ([`5b37933`](https://github.com/DiegoPintoSEGO/side-b/commit/5b37933)) |
+| 3 | Pureza: los datos llegan por props | `Cart` | `cartItems` fijo en `sideB.js` (el carrito no cambiaba) | Carrito en el state de `App` → llega por `items` ([`15d192c`](https://github.com/DiegoPintoSEGO/side-b/commit/15d192c)) |
+| 4 | Contenedores y listas: `children`; listas con `map` y `key` estable | `Section` | `<section id={id}>` con `id` escrito a mano y sin relación con su `h2` | `<section id={id} aria-labelledby={titleId}>` con `titleId = useId()` en el `h2`; el contenido llega por `children` ([`d4ad87a`](https://github.com/DiegoPintoSEGO/side-b/commit/d4ad87a)) |
+| 5 | Semántica: `header`, `main`, `section`, `article`, `button` | `FilterBar` | Badge «✓ Solo con stock disponible» que parecía control pero era un `span` | `<input type="checkbox">` con su `<label htmlFor>` ([`85add9c`](https://github.com/DiegoPintoSEGO/side-b/commit/85add9c), [`f8cba9e`](https://github.com/DiegoPintoSEGO/side-b/commit/f8cba9e)) |
+| 6 | ARIA e imágenes: `alt`, nombre accesible, `id` con `useId`, botones repetidos con nombre propio, `aria-pressed` | `VinylCard` | `<Button>+ Carrito</Button>` repetido 6 veces con el mismo nombre | `` ariaLabel={`Agregar ${albumName} al carrito`} `` y cada `article` con `aria-labelledby` ([`dd986e8`](https://github.com/DiegoPintoSEGO/side-b/commit/dd986e8), [`8c0a156`](https://github.com/DiegoPintoSEGO/side-b/commit/8c0a156)) |
+| 7 | Estado y efectos: en su dueño, reemplazado y no mutado; lo que se calcula no se guarda; efectos con dependencias y limpieza | `App` | Totales del carrito calculados de datos fijos | Carrito en `useState` de `App`, reemplazada con `map`/`filter`/spread; `cartCount` y `cartSubtotal` se calculan en el render ([`15d192c`](https://github.com/DiegoPintoSEGO/side-b/commit/15d192c)) |
 | 8 | Archivos: un componente por archivo, rutas con `./`, datos en `src/data/`, un `.module.css` por componente | Todos | Ya cumplía | Sin cambios |

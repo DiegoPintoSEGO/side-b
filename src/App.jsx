@@ -132,8 +132,8 @@ export const App = () => {
       />
 
       <main>
-        <Hero hero={hero} featuredVinyl={featuredVinyl} />
-
+        <Hero hero={hero} featuredVinyl={featuredVinyl} onAddToCart={handleAddToCart} />
+        
         {isVisible('catalogo') && (
           <Section id="catalogo" eyebrow="01 / TIENDA & CATÁLOGO DE PRODUCTOS" title="Catálogo de Discos de Vinilo">
             <FilterBar

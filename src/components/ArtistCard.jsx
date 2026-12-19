@@ -3,6 +3,7 @@ import { Badge } from './Badge';
 import { Button } from './Button';
 import { formatPrice } from '../utils/formatPrice';
 
+// Card de un artista con sus discos vinculados en la tienda.
 export const ArtistCard = ({ artist }) => {
   return (
     <article className={styles.card}>
@@ -21,8 +22,9 @@ export const ArtistCard = ({ artist }) => {
       </div>
 
       <div className={styles.actions}>
-        <Button variant="secondary">Biografía y Discos</Button>
-        <Button>Ver en Catálogo →</Button>
+        <Button href="#catalogo" ariaLabel={`Ver en Catálogo: discos de ${artist.name}`}>
+          Ver en Catálogo →
+        </Button>
       </div>
     </article>
   );

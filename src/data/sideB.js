@@ -31,7 +31,7 @@ export const filters = [
 
 // Catálogo de vinilos (R1, R3): 6 productos reales de la tienda.
 // El "id" es texto y único en toda la tienda, así sirve como key en las listas
-// y como id del producto dentro de la batea (carrito).
+// y como id del producto dentro del carrito.
 export const vinyls = [
   {
     id: 'vinilo-1',

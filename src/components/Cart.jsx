@@ -5,7 +5,7 @@ import { formatPrice } from '../utils/formatPrice';
 export const Cart = ({ items, subtotal }) => {
   return (
     <aside className={styles.cart}>
-      <h3>BATEA DE COMPRAS (CARRITO ACTIVO)</h3>
+      <h3>CARRITO DE COMPRAS</h3>
       <ul className={styles.list}>
         {items.map((item) => (
           <li key={item.id} className={styles.item}>

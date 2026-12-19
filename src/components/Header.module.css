@@ -47,7 +47,7 @@
   display: contents;
 }
 
-/* Textos que solo se muestran en desktop ("álbum, artista", "Batea /", total) */
+/* Textos que solo se muestran en desktop (el total del carrito) */
 .desktopOnly {
   white-space: pre;
 }

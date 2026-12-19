@@ -18,10 +18,10 @@ export const loadEventSpots = (fallback) => {
 export const saveEventSpots = (eventSpots) => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(eventSpots));
 };
-// ===== Batea (carrito) =====
-const CART_KEY = 'sideb:batea';
+// ===== Carrito =====
+const CART_KEY = 'sideb:carrito';
 
-// Lee la batea guardada; si no hay nada (o está dañada), empieza vacía.
+// Lee el carrito guardado; si no hay nada (o está dañado), empieza vacío.
 export const loadCart = (fallback) => {
   const saved = localStorage.getItem(CART_KEY);
   if (saved === null) {

@@ -27,7 +27,6 @@ export const Header = ({ links, cartCount, cartTotal, sections, selectedSection,
           onChanged={onSectionChange}
         />
         <Button>
-          <span className={styles.desktopOnly}>Batea / </span>
           Carrito ({cartCount})
           <span className={styles.desktopOnly}> • {formatPrice(cartTotal)}</span>
         </Button>

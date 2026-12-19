@@ -23,3 +23,15 @@
   gap: 14px;
   font-size: 13px;
 }
+
+/* Mensaje al confirmar el pedido */
+.confirmation {
+  color: var(--stock-mint);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* El título pasó de h3 a h2 (orden correcto de títulos) */
+.checkout h2 {
+  font-size: 16px;
+}

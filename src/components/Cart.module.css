@@ -54,3 +54,21 @@
 .divider {
   opacity: 0.6;
 }
+
+/* ===== Carrito vacío y botón Quitar ===== */
+
+.empty {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.item button {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* El título pasó de h3 a h2 (orden correcto de títulos) */
+.cart h2 {
+  color: var(--brass-gold);
+  font-size: 16px;
+}

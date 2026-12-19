@@ -26,8 +26,11 @@ export const Hero = ({ hero, featuredVinyl, onAddToCart }) => {
       <aside className={styles.featured}>
         <VinylArtwork title={featuredVinyl.album.title} size="small" discColor={featuredVinyl.discColor} />
         <p className={styles.featuredLabel}>{hero.featuredLabel}</p>
-        <h3>{featuredVinyl.album.title} · {featuredVinyl.album.artist}</h3>
-        <Button onClick={handleAddFeatured}>
+        <h2>{featuredVinyl.album.title} · {featuredVinyl.album.artist}</h2>
+        <Button
+          onClick={handleAddFeatured}
+          ariaLabel={`Agregar ${featuredVinyl.album.title} de ${featuredVinyl.album.artist} al carrito`}
+        >
           + Agregar al carrito ({formatPrice(featuredVinyl.price)})
         </Button>
       </aside>

@@ -92,3 +92,7 @@
     padding: 20px;
   }
 }
+/* El título del destacado pasó de h3 a h2 (orden correcto de títulos) */
+.featured h2 {
+  font-size: 18px;
+}

@@ -23,15 +23,10 @@ import {
   accessories,
   artists,
   events,
-  cartItems,
   checkoutSteps,
   sections,
 } from './data/sideB';
-import { loadEventSpots, saveEventSpots } from './data/storage';
-
-// Totales calculados a partir del carrito (así el header y el checkout siempre coinciden).
-const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
-const cartSubtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+import { loadEventSpots, saveEventSpots, loadCart, saveCart } from './data/storage';
 
 const featuredVinyl = vinyls.find((vinyl) => vinyl.id === hero.featuredVinylId);
 
@@ -41,27 +36,77 @@ const genres = [...new Set(vinyls.map((vinyl) => vinyl.album.genre))];
 // Cupos iniciales de cada evento: { 1: 12, 2: 9, 3: 18 }
 const initialEventSpots = Object.fromEntries(events.map((event) => [event.id, event.spots]));
 
-export const App = () => {
-  // Estado del filtro: "todos" o el nombre del género elegido.
-  const [selectedGenre, setSelectedGenre] = useState('todos');
+// Nombre con el que un producto aparece en la batea.
+// Los vinilos tienen título y artista; los accesorios tienen "name".
+const getCartName = (product) =>
+  product.album ? `${product.album.title} · ${product.album.artist}` : product.name;
 
-  // Estado del menú de secciones: "todas" o el id de una sección.
+// App es el DUEÑO de los datos compartidos: la batea, los filtros,
+// la sección visible y los cupos de eventos. Los hijos los reciben por props
+// y avisan con props de evento (onAddToCart, onReserve, onChanged...).
+export const App = () => {
+  // ===== Batea (carrito) · acción principal del negocio (R4) =====
+  // El inicializador lee localStorage una sola vez, al cargar (R7).
+  const [cart, setCart] = useState(() => loadCart([]));
+
+  // Efecto: cada vez que cambia la batea, se guarda en localStorage (R7).
+  useEffect(() => {
+    saveCart(cart);
+  }, [cart]);
+
+  // Agrega un producto a la batea SIN mutar: crea un arreglo nuevo.
+  // Si ya estaba, sube su cantidad; si no, lo agrega con cantidad 1.
+  const handleAddToCart = (product) => {
+    const existing = cart.find((item) => item.id === product.id);
+
+    if (existing) {
+      setCart(
+        cart.map((item) =>
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+        ),
+      );
+    } else {
+      setCart([
+        ...cart,
+        { id: product.id, name: getCartName(product), price: product.price, quantity: 1 },
+      ]);
+    }
+  };
+
+  // Quita un producto de la batea (filter también devuelve un arreglo nuevo).
+  const handleRemoveFromCart = (id) => {
+    setCart(cart.filter((item) => item.id !== id));
+  };
+
+  // Totales: se CALCULAN en cada render a partir de la batea (no se guardan en otro state).
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+  const cartSubtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
+
+  // ===== Filtros del catálogo (R6) =====
+  const [selectedGenre, setSelectedGenre] = useState('todos');
+  const [onlyInStock, setOnlyInStock] = useState(false);
+
+  // La lista visible se calcula en el render con filter (no se guarda en otro state).
+  const visibleVinyls = vinyls
+    .filter((vinyl) => selectedGenre === 'todos' || vinyl.album.genre === selectedGenre)
+    .filter((vinyl) => !onlyInStock || vinyl.stock > 0);
+
+  // ===== Menú de secciones =====
   const [selectedSection, setSelectedSection] = useState('todas');
 
   const showAll = selectedSection === 'todas';
   const isVisible = (sectionId) => showAll || selectedSection === sectionId;
 
-  // Efecto: cada vez que cambia la sección elegida, cambia el título de la pestaña.
+  // Efecto: el título de la pestaña muestra la sección y cuántos discos hay en la batea (R7).
   useEffect(() => {
     const section = sections.find((item) => item.id === selectedSection);
-    document.title = section ? `${section.label} · SIDE B` : 'SIDE B · Tienda de Vinilos';
-  }, [selectedSection]);
+    const sectionName = section ? section.label : 'Tienda de Vinilos';
+    document.title = `SIDE B · ${sectionName} · ${cartCount} en tu batea`;
+  }, [selectedSection, cartCount]);
 
-  // Estado de los cupos de las sesiones de escucha.
-  // La función dentro de useState se ejecuta solo una vez: lee localStorage al cargar.
+  // ===== Sesiones de escucha (cupos) =====
   const [eventSpots, setEventSpots] = useState(() => loadEventSpots(initialEventSpots));
 
-  // Efecto: cada vez que cambian los cupos, se guardan en localStorage.
   useEffect(() => {
     saveEventSpots(eventSpots);
   }, [eventSpots]);
@@ -73,11 +118,6 @@ export const App = () => {
       [id]: eventSpots[id] - 1,
     });
   };
-
-  const visibleVinyls =
-    selectedGenre === 'todos'
-      ? vinyls
-      : vinyls.filter((vinyl) => vinyl.album.genre === selectedGenre);
 
   return (
     <>
@@ -101,15 +141,18 @@ export const App = () => {
               genres={genres}
               selected={selectedGenre}
               onChanged={setSelectedGenre}
+              onlyInStock={onlyInStock}
+              onOnlyInStockChange={setOnlyInStock}
             />
             <Grid>
               {visibleVinyls.map((vinyl) => (
-                <VinylCard key={vinyl.id} vinyl={vinyl} />
+                <VinylCard key={vinyl.id} vinyl={vinyl} onAddToCart={handleAddToCart} />
               ))}
             </Grid>
 
+            {/* Vista condicional (R5): se usa una comparación, así nunca queda un 0 suelto */}
             {visibleVinyls.length === 0 && (
-              <p className="emptyMessage">No hay vinilos de este género</p>
+              <p className="emptyMessage">Sin resultados: no hay vinilos con esos filtros.</p>
             )}
           </Section>
         )}
@@ -118,7 +161,7 @@ export const App = () => {
           <Section id="accesorios" tone="surface" eyebrow="02 / PRESERVACIÓN ACÚSTICA & TORNAMESAS" title="Accesorios y Cuidado de Vinilos">
             <Grid>
               {accessories.map((accessory) => (
-                <AccessoryCard key={accessory.id} accessory={accessory} />
+                <AccessoryCard key={accessory.id} accessory={accessory} onAddToCart={handleAddToCart} />
               ))}
             </Grid>
           </Section>
@@ -149,8 +192,8 @@ export const App = () => {
           </Section>
         )}
 
-        <section id="carrito" className="checkoutArea">
-          <Cart items={cartItems} subtotal={cartSubtotal} />
+        <section id="carrito" className="checkoutArea" aria-label="Batea de compras y checkout">
+          <Cart items={cart} subtotal={cartSubtotal} onRemove={handleRemoveFromCart} />
           <Checkout steps={checkoutSteps} total={cartSubtotal} />
         </section>
       </main>

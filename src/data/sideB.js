@@ -21,7 +21,7 @@ export const hero = {
   primaryCta: 'Explorar Catálogo de Vinilos →',
   secondaryCta: 'Cuidado & Accesorios Hi-Fi',
   featuredLabel: 'EDICIÓN DESTACADA SIDE B',
-  featuredVinylId: 1, // Random Access Memories
+  featuredVinylId: 'vinilo-1', // Random Access Memories
 };
 
 export const filters = [
@@ -29,18 +29,13 @@ export const filters = [
   { id: 3, label: 'Ordenar', value: 'Destacados Side B' },
 ];
 
-// Cada vinilo sigue la misma idea que `menuItem` de la heladería:
-// un objeto anidado (album) + precio + stock.
+// Catálogo de vinilos (R1, R3): 6 productos reales de la tienda.
+// El "id" es texto y único en toda la tienda, así sirve como key en las listas
+// y como id del producto dentro de la batea (carrito).
 export const vinyls = [
   {
-    id: 1,
-    album: {
-      id: 1,
-      title: 'Random Access Memories',
-      artist: 'Daft Punk',
-      genre: 'French House',
-      year: 2013,
-    },
+    id: 'vinilo-1',
+    album: { title: 'Random Access Memories', artist: 'Daft Punk', genre: 'French House', year: 2013 },
     format: '2xLP • 180g • Gatefold + Booklet',
     highlight: 'Bestseller Side B',
     discColor: '#141418', // color del disco que asoma detrás de la portada
@@ -48,14 +43,8 @@ export const vinyls = [
     stock: 10,
   },
   {
-    id: 2,
-    album: {
-      id: 2,
-      title: 'After Hours',
-      artist: 'The Weeknd',
-      genre: 'R&B / Synthwave',
-      year: 2020,
-    },
+    id: 'vinilo-2',
+    album: { title: 'After Hours', artist: 'The Weeknd', genre: 'R&B / Synthwave', year: 2020 },
     format: '2xLP • 180g • Edición Especial',
     highlight: 'Edición Especial 2LP',
     discColor: '#D46A4C',
@@ -63,25 +52,46 @@ export const vinyls = [
     stock: 6,
   },
   {
-    id: 3,
-    album: {
-      id: 3,
-      title: 'Un Verano Sin Ti',
-      artist: 'Bad Bunny',
-      genre: 'Urbano / Reggaetón',
-      year: 2022,
-    },
+    id: 'vinilo-3',
+    album: { title: 'Un Verano Sin Ti', artist: 'Bad Bunny', genre: 'Urbano / Reggaetón', year: 2022 },
     format: '2xLP • Vinilo Color • Gatefold',
     highlight: 'Favorito del Público',
     discColor: '#E5A93C',
     price: 30,
     stock: 8,
   },
+  {
+    id: 'vinilo-4',
+    album: { title: 'Baño María', artist: 'CA7RIEL & Paco Amoroso', genre: 'Trap / Funk', year: 2024 },
+    format: '1xLP • 180g • Edición Deluxe',
+    highlight: 'Edición Deluxe',
+    discColor: '#34D399',
+    price: 38,
+    stock: 4,
+  },
+  {
+    id: 'vinilo-5',
+    album: { title: 'Currents', artist: 'Tame Impala', genre: 'Psicodelia', year: 2015 },
+    format: '2xLP • 180g • Gatefold',
+    highlight: 'Nuevo Ingreso',
+    discColor: '#8B5CF6',
+    price: 45,
+    stock: 5,
+  },
+  {
+    id: 'vinilo-6',
+    album: { title: 'Rumours', artist: 'Fleetwood Mac', genre: 'Rock Clásico', year: 1977 },
+    format: '1xLP • 180g • Remasterizado',
+    highlight: 'Clásico Remasterizado',
+    discColor: '#F5F0E6',
+    price: 35,
+    stock: 0, // agotado: muestra la vista condicional "Agotado" (R5)
+  },
 ];
 
 export const accessories = [
   {
-    id: 1,
+    id: 'acc-1',
     name: 'Soporte de vinilos · Roble macizo',
     category: 'Soportes y Exhibición',
     description:
@@ -90,7 +100,7 @@ export const accessories = [
     stock: 15,
   },
   {
-    id: 2,
+    id: 'acc-2',
     name: 'Funda acrílica protectora',
     category: 'Fundas y Protección',
     description:
@@ -99,7 +109,7 @@ export const accessories = [
     stock: 19,
   },
   {
-    id: 3,
+    id: 'acc-3',
     name: 'Kit completo de limpieza',
     category: 'Limpieza y Cuidado',
     description:
@@ -176,12 +186,6 @@ export const events = [
     price: 12,
     spots: 18,
   },
-];
-
-export const cartItems = [
-  { id: 1, name: 'Random Access Memories · Daft Punk', price: 42.5, quantity: 1 },
-  { id: 2, name: 'After Hours · The Weeknd', price: 50, quantity: 1 },
-  { id: 3, name: 'Soporte de vinilos · Roble macizo', price: 22, quantity: 1 },
 ];
 
 export const checkoutSteps = [

@@ -59,3 +59,27 @@
   background: var(--surface);
   color: var(--cream-paper);
 }
+
+/* ===== Casilla "Solo con stock disponible" ===== */
+
+.stockToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-mint);
+  border-radius: 999px;
+  background: var(--elevated);
+  color: var(--stock-mint);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stockToggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--stock-mint);
+  cursor: pointer;
+}

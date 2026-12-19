@@ -1,10 +1,10 @@
 import styles from './FilterBar.module.css';
-import { Button } from './Button';
-import { Badge } from './Badge';
 
-// Igual que StockFilter de la heladería: no guarda estado propio.
-// Recibe el valor elegido (selected) y avisa al padre cuando cambia (onChanged).
-export const FilterBar = ({ filters, genres, selected, onChanged }) => {
+// Filtros del catálogo (R6). No guarda estado propio: App es el dueño.
+// Recibe los valores elegidos y avisa al padre cuando cambian.
+//  genres: lista de géneros · selected / onChanged: género elegido
+//  onlyInStock / onOnlyInStockChange: casilla "Solo con stock disponible"
+export const FilterBar = ({ genres, selected, onChanged, onlyInStock, onOnlyInStockChange }) => {
   return (
     <div className={styles.filterBar}>
       <label className={styles.selectLabel}>
@@ -23,12 +23,14 @@ export const FilterBar = ({ filters, genres, selected, onChanged }) => {
         </select>
       </label>
 
-      {filters.map((filter) => (
-        <Button key={filter.id} variant="secondary">
-          {filter.label}: {filter.value} ▾
-        </Button>
-      ))}
-      <Badge variant="mint">✓ Solo con stock disponible</Badge>
+      <label className={styles.stockToggle}>
+        <input
+          type="checkbox"
+          checked={onlyInStock}
+          onChange={(event) => onOnlyInStockChange(event.target.checked)}
+        />
+        Solo con stock disponible
+      </label>
     </div>
   );
 };

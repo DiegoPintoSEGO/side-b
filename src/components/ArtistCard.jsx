@@ -22,7 +22,7 @@ export const ArtistCard = ({ artist }) => {
       </div>
 
       <div className={styles.actions}>
-        <Button href="#catalogo" ariaLabel={`Ver los discos de ${artist.name} en el catálogo`}>
+        <Button href="#catalogo" ariaLabel={`Ver en Catálogo: discos de ${artist.name}`}>
           Ver en Catálogo →
         </Button>
       </div>

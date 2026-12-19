@@ -29,7 +29,7 @@ export const Hero = ({ hero, featuredVinyl, onAddToCart }) => {
         <h2>{featuredVinyl.album.title} · {featuredVinyl.album.artist}</h2>
         <Button
           onClick={handleAddFeatured}
-          ariaLabel={`Agregar ${featuredVinyl.album.title} de ${featuredVinyl.album.artist} al carrito`}
+          ariaLabel={`+ Agregar al carrito (${formatPrice(featuredVinyl.price)}): ${featuredVinyl.album.title} de ${featuredVinyl.album.artist}`}
         >
           + Agregar al carrito ({formatPrice(featuredVinyl.price)})
         </Button>

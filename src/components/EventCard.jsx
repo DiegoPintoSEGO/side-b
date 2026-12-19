@@ -37,7 +37,7 @@ export const EventCard = ({ event, spots, onReserve }) => {
         <Button
           onClick={handleReserve}
           disabled={isSoldOut}
-          ariaLabel={isSoldOut ? `${event.title}: sin cupos` : `Reservar entrada para ${event.title}`}
+          ariaLabel={isSoldOut ? `Sin cupos: ${event.title}` : `Comprar / Reservar Entrada: ${event.title}`}
         >
           {isSoldOut ? 'Sin cupos' : 'Comprar / Reservar Entrada'}
         </Button>

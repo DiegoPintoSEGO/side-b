@@ -24,11 +24,6 @@ export const hero = {
   featuredVinylId: 'vinilo-1', // Random Access Memories
 };
 
-export const filters = [
-  { id: 2, label: 'Década', value: 'Todas las épocas' },
-  { id: 3, label: 'Ordenar', value: 'Destacados Side B' },
-];
-
 // Catálogo de vinilos (R1, R3): 6 productos reales de la tienda.
 // El "id" es texto y único en toda la tienda, así sirve como key en las listas
 // y como id del producto dentro del carrito.

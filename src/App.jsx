@@ -18,7 +18,6 @@ import {
   announcement,
   navLinks,
   hero,
-  filters,
   vinyls,
   accessories,
   artists,
@@ -133,11 +132,10 @@ export const App = () => {
 
       <main>
         <Hero hero={hero} featuredVinyl={featuredVinyl} onAddToCart={handleAddToCart} />
-        
+
         {isVisible('catalogo') && (
           <Section id="catalogo" eyebrow="01 / TIENDA & CATÁLOGO DE PRODUCTOS" title="Catálogo de Discos de Vinilo">
             <FilterBar
-              filters={filters}
               genres={genres}
               selected={selectedGenre}
               onChanged={setSelectedGenre}

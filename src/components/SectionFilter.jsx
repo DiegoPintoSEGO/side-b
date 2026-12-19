@@ -1,12 +1,17 @@
+import { useId } from 'react';
 import styles from './SectionFilter.module.css';
 
-// Igual que StockFilter de la heladería: no guarda estado propio.
-// Recibe la sección elegida (selected) y avisa al padre cuando cambia (onChanged).
+// Menú del encabezado para ver una sección o todas. No guarda estado propio:
+// recibe la sección elegida (selected) y avisa al padre cuando cambia (onChanged).
 export const SectionFilter = ({ sections, selected, onChanged }) => {
+  // id único con useId para unir el label con el select (htmlFor ↔ id).
+  const selectId = useId();
+
   return (
-    <label className={styles.filter}>
+    <label htmlFor={selectId} className={styles.filter}>
       <span className={styles.srOnly}>Ver sección</span>
       <select
+        id={selectId}
         className={styles.select}
         value={selected}
         onChange={(event) => onChanged(event.target.value)}

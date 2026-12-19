@@ -18,8 +18,9 @@ export const AccessoryCard = ({ accessory, onAddToCart }) => {
 
       <div className={styles.footer}>
         <p className={styles.price}>{formatPrice(accessory.price)}</p>
-        <Button variant="secondary">Especificaciones</Button>
-        <Button onClick={handleAddToCart}>+ Agregar</Button>
+        <Button onClick={handleAddToCart} ariaLabel={`Agregar ${accessory.name} al carrito`}>
+          + Agregar
+        </Button>
       </div>
     </article>
   );

@@ -5,10 +5,13 @@ import { Button } from './Button';
 import { VinylArtwork } from './VinylArtwork';
 import { formatPrice } from '../utils/formatPrice';
 
-// Equivalente a <MenuItem> de la heladería, pero para un vinilo.
-export const VinylCard = ({ vinyl }) => {
-  // Estado: ¿el mouse está encima de la card? (el disco sale de la funda)
+// Card de un vinilo del catálogo (se repite 6 veces con props distintas).
+// vinyl: los datos del disco · onAddToCart: avisa a App que se agregó al carrito.
+export const VinylCard = ({ vinyl, onAddToCart }) => {
+  // Estado LOCAL (solo le importa a esta card): ¿el disco está girando?
   const [isPlaying, setIsPlaying] = useState(false);
+
+  const isSoldOut = vinyl.stock === 0;
 
   const handleMouseEnter = () => {
     setIsPlaying(true);
@@ -16,6 +19,11 @@ export const VinylCard = ({ vinyl }) => {
 
   const handleMouseLeave = () => {
     setIsPlaying(false);
+  };
+
+  // Acción principal (R4): el hijo AVISA al padre con la prop de evento.
+  const handleAddToCart = () => {
+    onAddToCart(vinyl);
   };
 
   const cardClass = isPlaying ? `${styles.card} ${styles.playing}` : styles.card;
@@ -28,8 +36,8 @@ export const VinylCard = ({ vinyl }) => {
     >
       <div className={styles.metaTop}>
         <Badge>{vinyl.highlight}</Badge>
-        <Badge variant={vinyl.stock > 0 ? 'mint' : 'gold'}>
-          {vinyl.stock > 0 ? `En stock (${vinyl.stock})` : 'Agotado'}
+        <Badge variant={isSoldOut ? 'gold' : 'mint'}>
+          {isSoldOut ? 'Agotado' : `En stock (${vinyl.stock})`}
         </Badge>
       </div>
 
@@ -49,7 +57,9 @@ export const VinylCard = ({ vinyl }) => {
       <div className={styles.footer}>
         <p className={styles.price}>{formatPrice(vinyl.price)}</p>
         <Button variant="secondary">Ficha</Button>
-        <Button>+ Carrito</Button>
+        <Button onClick={handleAddToCart} disabled={isSoldOut}>
+          {isSoldOut ? 'Agotado' : '+ Carrito'}
+        </Button>
       </div>
     </article>
   );

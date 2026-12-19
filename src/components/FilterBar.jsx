@@ -1,15 +1,21 @@
+import { useId } from 'react';
 import styles from './FilterBar.module.css';
-import { Button } from './Button';
-import { Badge } from './Badge';
 
-// Igual que StockFilter de la heladería: no guarda estado propio.
-// Recibe el valor elegido (selected) y avisa al padre cuando cambia (onChanged).
-export const FilterBar = ({ filters, genres, selected, onChanged }) => {
+// Filtros del catálogo (R6). No guarda estado propio: App es el dueño.
+// Recibe los valores elegidos y avisa al padre cuando cambian.
+//  genres: lista de géneros · selected / onChanged: género elegido
+//  onlyInStock / onOnlyInStockChange: casilla "Solo con stock disponible"
+export const FilterBar = ({ genres, selected, onChanged, onlyInStock, onOnlyInStockChange }) => {
+  // ids únicos con useId para unir cada label con su control (htmlFor ↔ id).
+  const genreId = useId();
+  const stockId = useId();
+
   return (
-    <div className={styles.filterBar}>
-      <label className={styles.selectLabel}>
-        Género:
+    <div className={styles.filterBar} role="group" aria-label="Filtros del catálogo de vinilos">
+      <div className={styles.selectLabel}>
+        <label htmlFor={genreId}>Género:</label>
         <select
+          id={genreId}
           className={styles.select}
           value={selected}
           onChange={(event) => onChanged(event.target.value)}
@@ -21,14 +27,17 @@ export const FilterBar = ({ filters, genres, selected, onChanged }) => {
             </option>
           ))}
         </select>
-      </label>
+      </div>
 
-      {filters.map((filter) => (
-        <Button key={filter.id} variant="secondary">
-          {filter.label}: {filter.value} ▾
-        </Button>
-      ))}
-      <Badge variant="mint">✓ Solo con stock disponible</Badge>
+      <div className={styles.stockToggle}>
+        <input
+          id={stockId}
+          type="checkbox"
+          checked={onlyInStock}
+          onChange={(event) => onOnlyInStockChange(event.target.checked)}
+        />
+        <label htmlFor={stockId}>Solo con stock disponible</label>
+      </div>
     </div>
   );
 };
